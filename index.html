@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Confirmação de presença — Tiago & Rebeca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f2b45;--soft:#5a6682;--blue:#92a9d3;--blue-d:#5f7bb0;--sage:#b3cdae;--sage-d:#6f9470;--mist:#eef3fa;--line:#dde4f0;--err:#b5483e;
+--display:"Cormorant Garamond",Georgia,serif;--script:"Great Vibes","Snell Roundhand",cursive;--body:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--body);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;
+background:radial-gradient(120% 60% at 30% 0%,#fffcf6 0%,#f6eee0 55%,#efe5d2 100%) fixed}
+.wrap{max-width:640px;margin:0 auto;padding:14px 14px 56px}
+.banner{height:200px;border-radius:20px;overflow:hidden;position:relative;box-shadow:0 10px 30px rgba(31,43,69,.15)}
+.banner img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,43,69,0) 35%,rgba(31,43,69,.55))}
+.banner .logo{height:56px;object-fit:contain;padding:2px;position:absolute;left:14px;top:14px;width:56px;height:56px;border-radius:50%;background:#fff;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:20px;padding:26px 24px;margin-top:14px;box-shadow:0 6px 22px rgba(31,43,69,.06)}
+.head{border-top:8px solid var(--blue);padding-top:26px}
+.eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--blue-d);display:flex;align-items:center;gap:12px}
+.eyebrow::after{content:"";width:34px;height:1px;background:currentColor;opacity:.6}
+h1{font-family:var(--script);font-weight:400;font-size:clamp(44px,12vw,62px);line-height:1.05;margin-top:10px}
+h1 .a{font-family:var(--display);font-size:.55em;color:var(--sage-d);vertical-align:.12em}
+.date{font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:.06em;margin-top:4px}
+.intro{margin-top:16px;color:var(--soft);font-size:16px}
+.intro p+p{margin-top:10px}
+.req{margin-top:16px;color:var(--err);font-size:14px}
+label.q,.q{display:block;font-family:var(--display);font-weight:600;font-size:22px}
+.q i{color:var(--err);font-style:normal;margin-left:4px}
+.hint{color:var(--soft);font-size:14.5px;margin-top:2px}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;margin-top:12px;border:0;border-bottom:1.5px solid var(--line);background:transparent;font:400 17px/1.4 var(--body);color:var(--ink);padding:8px 2px;outline:0;transition:border-color .2s,box-shadow .2s;border-radius:0}
+textarea{resize:vertical;min-height:44px}
+input:focus,textarea:focus{border-bottom-color:var(--blue-d);box-shadow:0 2px 0 0 var(--blue-d)}
+.opt{display:flex;align-items:center;gap:14px;margin-top:14px;cursor:pointer;font-size:17px}
+.opt input{position:absolute;opacity:0}
+.opt .r{width:24px;height:24px;border-radius:50%;border:2px solid var(--blue);flex:none;display:grid;place-items:center;transition:.2s;background:#fff}
+.opt .r::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--blue-d);transform:scale(0);transition:transform .2s}
+.opt input:checked+.r{border-color:var(--blue-d)}
+.opt input:checked+.r::after{transform:scale(1)}
+.opt input:focus-visible+.r{outline:2px solid var(--blue-d);outline-offset:3px}
+.card.bad{border-color:var(--err)}
+.err{display:none;color:var(--err);font-size:14px;margin-top:10px}
+.card.bad .err{display:block}
+.send{display:grid;gap:12px;margin-top:18px}
+a.btn{text-decoration:none}.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:999px;border:1px solid transparent;font:400 13px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:.25s;padding:0 22px}
+.btn.wa{background:var(--ink);color:#fff}.btn.wa:hover{background:var(--blue-d)}
+.btn.mail{background:var(--ink);color:#fff}.btn.mail:hover{background:var(--blue-d)}
+.btn.clr{background:transparent;color:var(--blue-d);border-color:var(--line)}
+.note{text-align:center;color:var(--soft);font-size:14px;margin-top:6px}
+.ok{display:none;text-align:center}
+.ok h2{font-family:var(--script);font-weight:400;font-size:46px}
+.ok p{color:var(--soft);margin-top:8px}
+.foot{text-align:center;margin-top:26px;font-family:var(--display);font-style:italic;color:var(--soft);font-size:19px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner"><img src="img/hero.webp" alt=""><img class="logo" src="img/logo.webp" alt="T&R"></div>
+
+  <form id="f" novalidate>
+    <section class="card head">
+      <div class="eyebrow">Confirmação de presença</div>
+      <h1>Tiago <span class="a">&amp;</span> Rebeca</h1>
+      <div class="date">12 · 06 · 2027</div>
+      <div class="intro">
+        <p>Queridos família e amigos,</p>
+        <p>Estamos ansiosos por celebrar este dia tão especial com cada um de vós! Agradecemos que confirmem a vossa presença.</p>
+        <p>Depois da confirmação enviaremos mais detalhes sobre o dia. Muito obrigado!</p>
+      </div>
+      <p class="req">* Indica uma pergunta obrigatória</p>
+    </section>
+
+    <section class="card" data-req>
+      <label class="q" for="nomes">Nome(s)<i>*</i></label>
+      <div class="hint">Por favor, indiquem todos os nomes das pessoas por quem estão a marcar presença.</div>
+      <input type="text" id="nomes" autocomplete="name" placeholder="A sua resposta">
+      <div class="err">Esta pergunta é obrigatória.</div>
+    </section>
+
+    <section class="card" data-req>
+      <label class="q" for="contacto">Contacto<i>*</i></label>
+      <input type="tel" id="contacto" autocomplete="tel" inputmode="tel" placeholder="A sua resposta">
+      <div class="err">Esta pergunta é obrigatória.</div>
+    </section>
+
+
+    <section class="card" data-req id="presenca">
+      <div class="q">Confirmação de presença<i>*</i></div>
+      <label class="opt"><input type="radio" name="p" value="Vou lá estar!"><span class="r"></span>Vou lá estar!</label>
+      <label class="opt"><input type="radio" name="p" value="Não vou conseguir estar presente."><span class="r"></span>Não vou conseguir estar presente.</label>
+      <div class="err">Esta pergunta é obrigatória.</div>
+    </section>
+
+    <section class="card">
+      <label class="q" for="alim">Restrições alimentares</label>
+      <textarea id="alim" rows="1" placeholder="A sua resposta"></textarea>
+    </section>
+
+    <section class="card">
+      <div class="send">
+        <button type="button" class="btn wa" id="go">Enviar</button>
+        <button type="reset" class="btn clr" id="clr">Limpar formulário</button>
+      </div>
+    </section>
+  </form>
+
+  <section class="card ok" id="ok">
+    <div id="okmsg"><h2>Obrigado!</h2><p>A tua resposta foi enviada. Vai ser inesquecível!</p></div>
+    <div id="fb" style="display:none"><h2>Quase lá!</h2><p>Para concluir, carrega no botão: abre-se o formulário já preenchido e só tens de carregar em <b>Enviar</b>.</p>
+    <div class="send"><a class="btn wa" id="link" href="#" target="_blank" rel="noopener">Concluir envio</a></div></div>
+  </section>
+
+  <p class="foot">Vai ser inesquecível.</p>
+</div>
+
+<script>
+var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSd9SCCVz2X6DDgHAZZ7p40QaTAQ5LolNM_h-3pxFqWGTNhIvA/formResponse";
+var E = {nomes:"entry.1375705769", contacto:"entry.1618981916", presenca:"entry.703573704", alim:"entry.756302982"};
+var f = document.getElementById("f"), busy = false;
+function val(id){ return document.getElementById(id).value.trim(); }
+function check(){
+  var ok = true, first = null;
+  f.querySelectorAll("[data-req]").forEach(function(c){
+    var t = c.querySelector("input[type=text],input[type=tel]");
+    var good = t ? !!t.value.trim() : !!c.querySelector("input:checked");
+    c.classList.toggle("bad", !good);
+    if (!good){ ok = false; if(!first) first = c; }
+  });
+  if (first) first.scrollIntoView({behavior:"smooth", block:"center"});
+  return ok;
+}
+function fallback(){
+  var q = new URLSearchParams(); q.append("usp","pp_url");
+  q.append(E.nomes, val("nomes")); q.append(E.contacto, val("contacto"));
+  q.append(E.presenca, f.querySelector("input:checked").value);
+  if (val("alim")) q.append(E.alim, val("alim"));
+  document.getElementById("link").href = FORM.replace("/formResponse","/viewform") + "?" + q.toString();
+  document.getElementById("okmsg").style.display = "none"; document.getElementById("fb").style.display = "block";
+  f.style.display = "none"; document.getElementById("ok").style.display = "block";
+}
+document.getElementById("go").onclick = function(){
+  if (busy || !check()) return;
+  var btn = this; busy = true; btn.textContent = "A enviar…";
+  var body = new URLSearchParams();
+  body.append(E.nomes, val("nomes")); body.append(E.contacto, val("contacto"));
+  body.append(E.presenca, f.querySelector("input:checked").value); body.append(E.alim, val("alim"));
+  fetch(FORM, {method:"POST", mode:"no-cors", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:body.toString()})
+  .then(function(){ f.style.display = "none"; document.getElementById("ok").style.display = "block"; document.getElementById("okmsg").style.display = "block"; window.scrollTo({top:0, behavior:"smooth"}); })
+  .catch(function(){ busy = false; btn.textContent = "Enviar"; fallback(); });
+};
+f.addEventListener("input", function(e){ var c=e.target.closest("[data-req]"); if(c) c.classList.remove("bad"); });
+f.addEventListener("reset", function(){ f.querySelectorAll(".bad").forEach(function(c){c.classList.remove("bad")}); });
+</script>
+</body>
+</html>
