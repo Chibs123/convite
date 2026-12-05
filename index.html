@@ -75,6 +75,16 @@ input:focus,textarea:focus{border-bottom-color:var(--blue-d);box-shadow:0 2px 0 
 .ok .send{margin-top:20px}
 .foot{text-align:center;margin-top:34px;font-family:var(--display);font-style:italic;color:var(--soft);font-size:20px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.multi .row{display:flex;align-items:flex-end;gap:8px;animation:rowIn .3s ease}
+.multi .row input{flex:1}
+@keyframes rowIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.rm{flex:none;width:36px;height:36px;margin-bottom:2px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--soft);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.rm:hover{color:var(--err);border-color:rgba(181,72,62,.4)}
+.add{margin-top:12px;display:inline-flex;align-items:center;gap:8px;border:1px dashed rgba(95,123,176,.55);background:transparent;color:var(--blue-d);font:400 14.5px/1 var(--body);padding:10px 14px;border-radius:999px;cursor:pointer;transition:background .2s,border-color .2s}
+.add span{font-size:18px;line-height:1}
+.add:hover{background:#f3f6fb;border-color:var(--blue-d)}
+.add:focus-visible,.rm:focus-visible{outline:2px solid var(--blue-d);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -100,13 +110,19 @@ input:focus,textarea:focus{border-bottom-color:var(--blue-d);box-shadow:0 2px 0 
     <div class="fld" data-req>
       <label for="nomes">Nome(s)<i>*</i></label>
       <div class="hint">Indiquem todos os nomes das pessoas por quem estão a marcar presença.</div>
-      <input type="text" id="nomes" autocomplete="name" placeholder="A sua resposta">
+      <div class="multi" data-kind="nm">
+        <input type="text" id="nomes" class="nm" autocomplete="name" placeholder="Nome">
+      </div>
+      <button type="button" class="add" data-add="nm"><span>+</span> Adicionar nome</button>
       <div class="err">Esta pergunta é obrigatória.</div>
     </div>
 
     <div class="fld" data-req>
       <label for="contacto">Contacto<i>*</i></label>
-      <input type="tel" id="contacto" autocomplete="tel" inputmode="tel" placeholder="Telemóvel">
+      <div class="multi" data-kind="ct">
+        <input type="tel" id="contacto" class="ct" autocomplete="tel" inputmode="tel" placeholder="Telemóvel">
+      </div>
+      <button type="button" class="add" data-add="ct"><span>+</span> Adicionar contacto</button>
       <div class="err">Esta pergunta é obrigatória.</div>
     </div>
 
@@ -157,7 +173,7 @@ function check(){
 }
 function fallback(){
   var q = new URLSearchParams(); q.append("usp","pp_url");
-  q.append(E.nomes, val("nomes")); q.append(E.contacto, val("contacto"));
+  q.append(E.nomes, all("nm")); q.append(E.contacto, all("ct"));
   q.append(E.presenca, f.querySelector("input:checked").value);
   if (val("alim")) q.append(E.alim, val("alim"));
   document.getElementById("link").href = FORM.replace("/formResponse","/viewform") + "?" + q.toString();
@@ -168,14 +184,28 @@ document.getElementById("go").onclick = function(){
   if (busy || !check()) return;
   var btn = this; busy = true; btn.textContent = "A enviar…";
   var body = new URLSearchParams();
-  body.append(E.nomes, val("nomes")); body.append(E.contacto, val("contacto"));
+  body.append(E.nomes, all("nm")); body.append(E.contacto, all("ct"));
   body.append(E.presenca, f.querySelector("input:checked").value); body.append(E.alim, val("alim"));
   fetch(FORM, {method:"POST", mode:"no-cors", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:body.toString()})
   .then(function(){ f.style.display = "none"; document.getElementById("ok").style.display = "block"; document.getElementById("okmsg").style.display = "block"; window.scrollTo({top:0, behavior:"smooth"}); })
   .catch(function(){ busy = false; btn.textContent = "Enviar"; fallback(); });
 };
 f.addEventListener("input", function(e){ var c=e.target.closest("[data-req]"); if(c) c.classList.remove("bad"); });
-f.addEventListener("reset", function(){ f.querySelectorAll(".bad").forEach(function(c){c.classList.remove("bad")}); });
+/*reset*/f.addEventListener("reset", function(){ f.querySelectorAll(".bad").forEach(function(c){c.classList.remove("bad")}); });
+
+/* mais nomes ou contactos: tudo vai junto para a mesma pergunta do Google Form, separado por vírgulas */
+function all(cls){ return Array.prototype.map.call(document.querySelectorAll("input."+cls),function(i){return i.value.trim()}).filter(Boolean).join(", "); }
+document.querySelectorAll(".add").forEach(function(b){ b.addEventListener("click", function(){
+  var k=b.getAttribute("data-add"), box=document.querySelector('.multi[data-kind="'+k+'"]'), n=box.querySelectorAll("input").length+1;
+  var row=document.createElement("div"); row.className="row";
+  var inp=document.createElement("input");
+  if(k==="nm"){ inp.type="text"; inp.placeholder="Nome "+n; inp.autocomplete="off"; } else { inp.type="tel"; inp.inputMode="tel"; inp.placeholder="Telemóvel "+n; inp.autocomplete="off"; }
+  inp.className=k; inp.setAttribute("aria-label",(k==="nm"?"Nome ":"Contacto ")+n);
+  var x=document.createElement("button"); x.type="button"; x.className="rm"; x.textContent="×"; x.setAttribute("aria-label","Remover");
+  x.addEventListener("click",function(){ row.remove(); b.focus(); });
+  row.appendChild(inp); row.appendChild(x); box.appendChild(row); inp.focus();
+});});
+f.addEventListener("reset", function(){ document.querySelectorAll(".multi .row").forEach(function(r){ r.remove(); }); });
 </script>
 </body>
 </html>
