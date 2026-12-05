@@ -2,120 +2,143 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Confirmação de presença — Tiago & Rebeca</title>
+<meta name="description" content="Confirmação de presença no casamento de Tiago e Rebeca, 12 de junho de 2027.">
+<meta name="theme-color" content="#1f2b45">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1f2b45;--soft:#5a6682;--blue:#92a9d3;--blue-d:#5f7bb0;--sage:#b3cdae;--sage-d:#6f9470;--mist:#eef3fa;--line:#dde4f0;--err:#b5483e;
+:root{--ink:#1f2b45;--soft:#5a6682;--blue:#92a9d3;--blue-d:#5f7bb0;--sage:#b3cdae;--sage-d:#6f9470;--line:#d9dfe9;--paper:#fbf8f1;--err:#b5483e;
 --display:"Cormorant Garamond",Georgia,serif;--script:"Great Vibes","Snell Roundhand",cursive;--body:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;margin:0}
-body{font-family:var(--body);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;
-background:radial-gradient(120% 60% at 30% 0%,#fffcf6 0%,#f6eee0 55%,#efe5d2 100%) fixed}
-.wrap{max-width:640px;margin:0 auto;padding:14px 14px 56px}
-.banner{height:240px;border-radius:20px;overflow:hidden;position:relative;box-shadow:0 10px 30px rgba(31,43,69,.15)}
-.banner img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block}
-.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,43,69,0) 35%,rgba(31,43,69,.55))}
-.banner .logo{height:56px;object-fit:contain;padding:2px;position:absolute;left:14px;top:14px;width:56px;height:56px;border-radius:50%;background:#fff;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-.card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:20px;padding:26px 24px;margin-top:14px;box-shadow:0 6px 22px rgba(31,43,69,.06)}
-.head{border-top:8px solid var(--blue);padding-top:26px}
-.eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--blue-d);display:flex;align-items:center;gap:12px}
-.eyebrow::after{content:"";width:34px;height:1px;background:currentColor;opacity:.6}
-h1{font-family:var(--script);font-weight:400;font-size:clamp(44px,12vw,62px);line-height:1.05;margin-top:10px}
-h1 .a{font-family:var(--display);font-size:.55em;color:var(--sage-d);vertical-align:.12em}
-.date{font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:.06em;margin-top:4px}
-.intro{margin-top:16px;color:var(--soft);font-size:16px}
-.intro p+p{margin-top:10px}
-.req{margin-top:16px;color:var(--err);font-size:14px}
-label.q,.q{display:block;font-family:var(--display);font-weight:600;font-size:22px}
-.q i{color:var(--err);font-style:normal;margin-left:4px}
-.hint{color:var(--soft);font-size:14.5px;margin-top:2px}
-input[type=text],input[type=tel],input[type=email],textarea{width:100%;margin-top:12px;border:0;border-bottom:1.5px solid var(--line);background:transparent;font:400 17px/1.4 var(--body);color:var(--ink);padding:8px 2px;outline:0;transition:border-color .2s,box-shadow .2s;border-radius:0}
+html{background:var(--paper)}
+body{font-family:var(--body);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;background:var(--paper)}
+
+/* foto em cima, a toda a largura */
+.ph{position:relative;height:clamp(380px,64svh,620px);overflow:hidden;color:#fff;isolation:isolate}
+.ph img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;z-index:-2;animation:zoom 18s ease-out both}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.ph::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(31,43,69,.35) 0%,rgba(31,43,69,0) 22%,rgba(31,43,69,0) 48%,rgba(31,43,69,.82) 100%)}
+.ph .logo{position:absolute;left:max(16px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));width:58px;height:58px;border-radius:50%;background:#fff;object-fit:contain;padding:2px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.ph .ov{position:absolute;left:0;right:0;bottom:52px;text-align:center;padding:0 20px}
+.ph .pre{font-family:var(--display);font-style:italic;font-size:20px;color:#eaf0e8;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.ph h1{font-family:var(--script);font-weight:400;font-size:clamp(52px,14vw,88px);line-height:1;margin-top:2px;text-shadow:0 4px 26px rgba(10,20,45,.45)}
+.ph h1 .a{font-family:var(--display);font-size:.5em;color:var(--sage);vertical-align:.14em;margin:0 .06em}
+.ph .dt{font-family:var(--display);font-size:clamp(18px,4.6vw,24px);letter-spacing:.28em;margin-top:6px;padding-left:.28em}
+
+/* folha creme que sobe sobre a foto */
+.sheet{position:relative;margin:-30px auto 0;max-width:600px;background:var(--paper);border-radius:28px 28px 0 0;padding:34px 26px 44px;box-shadow:0 -12px 30px rgba(31,43,69,.12)}
+.sheet::before{content:"";position:absolute;left:50%;top:12px;width:42px;height:4px;border-radius:4px;background:#e2dccf;translate:-50% 0}
+.lead{text-align:center}
+.lead .hi{font-family:var(--display);font-style:italic;font-size:24px;color:var(--ink)}
+.lead p{color:var(--soft);font-size:16px;margin-top:8px;max-width:40ch;margin-inline:auto}
+.orn{display:flex;align-items:center;gap:14px;justify-content:center;margin:26px auto 6px;width:70%}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:var(--line)}
+.orn i{width:7px;height:7px;background:var(--sage);transform:rotate(45deg)}
+
+.fld{padding:22px 0 6px;border-bottom:1px solid transparent}
+.fld > label,.fld > .q{display:block;font-family:var(--display);font-weight:600;font-size:23px;line-height:1.2}
+.fld > .q i,.fld > label i{color:var(--blue-d);font-style:normal;margin-left:3px}
+.hint{color:var(--soft);font-size:14.5px;margin-top:3px}
+input[type=text],input[type=tel],textarea{width:100%;margin-top:10px;border:0;border-bottom:1.5px solid var(--line);background:transparent;font:400 17px/1.4 var(--body);color:var(--ink);padding:9px 2px;outline:0;border-radius:0;transition:border-color .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:#a7aec0}
 textarea{resize:vertical;min-height:44px}
 input:focus,textarea:focus{border-bottom-color:var(--blue-d);box-shadow:0 2px 0 0 var(--blue-d)}
-.opt{display:flex;align-items:center;gap:14px;margin-top:14px;cursor:pointer;font-size:17px}
-.opt input{position:absolute;opacity:0}
-.opt .r{width:24px;height:24px;border-radius:50%;border:2px solid var(--blue);flex:none;display:grid;place-items:center;transition:.2s;background:#fff}
-.opt .r::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--blue-d);transform:scale(0);transition:transform .2s}
-.opt input:checked+.r{border-color:var(--blue-d)}
+
+.choices{display:grid;gap:10px;margin-top:14px}
+.opt{display:flex;align-items:center;gap:14px;cursor:pointer;font-size:16.5px;padding:15px 16px;border:1.5px solid var(--line);border-radius:16px;background:#fff;transition:border-color .2s,box-shadow .2s,background .2s}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .r{width:22px;height:22px;border-radius:50%;border:2px solid var(--blue);flex:none;display:grid;place-items:center;background:#fff}
+.opt .r::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--blue-d);transform:scale(0);transition:transform .2s}
+.opt:has(input:checked){border-color:var(--blue-d);background:#f3f6fb;box-shadow:0 0 0 3px rgba(146,169,211,.25)}
 .opt input:checked+.r::after{transform:scale(1)}
-.opt input:focus-visible+.r{outline:2px solid var(--blue-d);outline-offset:3px}
-.card.bad{border-color:var(--err)}
-.err{display:none;color:var(--err);font-size:14px;margin-top:10px}
-.card.bad .err{display:block}
-.send{display:grid;gap:12px;margin-top:18px}
-a.btn{text-decoration:none}.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:999px;border:1px solid transparent;font:400 13px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:.25s;padding:0 22px}
-.btn.wa{background:var(--ink);color:#fff}.btn.wa:hover{background:var(--blue-d)}
-.btn.mail{background:var(--ink);color:#fff}.btn.mail:hover{background:var(--blue-d)}
-.btn.clr{background:transparent;color:var(--blue-d);border-color:var(--line)}
-.note{text-align:center;color:var(--soft);font-size:14px;margin-top:6px}
-.ok{display:none;text-align:center}
-.ok h2{font-family:var(--script);font-weight:400;font-size:46px}
-.ok p{color:var(--soft);margin-top:8px}
-.foot{text-align:center;margin-top:26px;font-family:var(--display);font-style:italic;color:var(--soft);font-size:19px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.opt:has(input:focus-visible){outline:2px solid var(--blue-d);outline-offset:3px}
+
+.err{display:none;color:var(--err);font-size:14px;margin-top:8px}
+.fld.bad .err{display:block}
+.fld.bad input{border-bottom-color:var(--err)}
+.fld.bad .opt{border-color:rgba(181,72,62,.45)}
+
+.send{display:grid;gap:6px;margin-top:30px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;border:0;font:400 13px/1 var(--body);letter-spacing:.24em;text-transform:uppercase;cursor:pointer;padding:0 22px;text-decoration:none;transition:background .25s,transform .15s}
+.btn.wa{background:var(--ink);color:#fff}.btn.wa:hover{background:var(--blue-d)}.btn.wa:active{transform:scale(.98)}
+.btn.clr{background:transparent;color:var(--soft);letter-spacing:.06em;text-transform:none;font-size:14.5px;min-height:44px}
+.btn.clr:hover{color:var(--ink)}
+.btn:focus-visible{outline:2px solid var(--blue-d);outline-offset:3px}
+.req{text-align:center;color:var(--soft);font-size:13.5px;margin-top:14px}
+
+.ok{display:none;text-align:center;padding:10px 0 6px}
+.ok h2{font-family:var(--script);font-weight:400;font-size:56px;line-height:1.1}
+.ok p{color:var(--soft);margin-top:6px}
+.ok .send{margin-top:20px}
+.foot{text-align:center;margin-top:34px;font-family:var(--display);font-style:italic;color:var(--soft);font-size:20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="banner"><img src="img/hero.webp" alt=""><img class="logo" src="img/logo.webp" alt="T&R"></div>
+<header class="ph">
+  <img class="bg" src="img/hero.webp" alt="Tiago e Rebeca">
+  <img class="logo" src="img/logo.webp" alt="T&amp;R">
+  <div class="ov">
+    <div class="pre">Confirmação de presença</div>
+    <h1>Tiago <span class="a">&amp;</span> Rebeca</h1>
+    <div class="dt">12 · 06 · 2027</div>
+  </div>
+</header>
 
+<main class="sheet">
   <form id="f" novalidate>
-    <section class="card head">
-      <div class="eyebrow">Confirmação de presença</div>
-      <h1>Tiago <span class="a">&amp;</span> Rebeca</h1>
-      <div class="date">12 · 06 · 2027</div>
-      <div class="intro">
-        <p>Queridos família e amigos,</p>
-        <p>Estamos ansiosos por celebrar este dia tão especial com cada um de vós! Agradecemos que confirmem a vossa presença.</p>
-        <p>Depois da confirmação enviaremos mais detalhes sobre o dia. Muito obrigado!</p>
-      </div>
-      <p class="req">* Indica uma pergunta obrigatória</p>
-    </section>
+    <div class="lead">
+      <div class="hi">Queridos família e amigos,</div>
+      <p>Estamos ansiosos por celebrar este dia tão especial com cada um de vós! Agradecemos que confirmem a vossa presença.</p>
+      <p>Depois da confirmação enviaremos mais detalhes sobre o dia. Muito obrigado!</p>
+    </div>
+    <div class="orn" aria-hidden="true"><i></i></div>
 
-    <section class="card" data-req>
-      <label class="q" for="nomes">Nome(s)<i>*</i></label>
-      <div class="hint">Por favor, indiquem todos os nomes das pessoas por quem estão a marcar presença.</div>
+    <div class="fld" data-req>
+      <label for="nomes">Nome(s)<i>*</i></label>
+      <div class="hint">Indiquem todos os nomes das pessoas por quem estão a marcar presença.</div>
       <input type="text" id="nomes" autocomplete="name" placeholder="A sua resposta">
       <div class="err">Esta pergunta é obrigatória.</div>
-    </section>
+    </div>
 
-    <section class="card" data-req>
-      <label class="q" for="contacto">Contacto<i>*</i></label>
-      <input type="tel" id="contacto" autocomplete="tel" inputmode="tel" placeholder="A sua resposta">
+    <div class="fld" data-req>
+      <label for="contacto">Contacto<i>*</i></label>
+      <input type="tel" id="contacto" autocomplete="tel" inputmode="tel" placeholder="Telemóvel">
       <div class="err">Esta pergunta é obrigatória.</div>
-    </section>
+    </div>
 
-
-    <section class="card" data-req id="presenca">
-      <div class="q">Confirmação de presença<i>*</i></div>
-      <label class="opt"><input type="radio" name="p" value="Vou lá estar!"><span class="r"></span>Vou lá estar!</label>
-      <label class="opt"><input type="radio" name="p" value="Não vou conseguir estar presente."><span class="r"></span>Não vou conseguir estar presente.</label>
-      <div class="err">Esta pergunta é obrigatória.</div>
-    </section>
-
-    <section class="card">
-      <label class="q" for="alim">Restrições alimentares</label>
-      <textarea id="alim" rows="1" placeholder="A sua resposta"></textarea>
-    </section>
-
-    <section class="card">
-      <div class="send">
-        <button type="button" class="btn wa" id="go">Enviar</button>
-        <button type="reset" class="btn clr" id="clr">Limpar formulário</button>
+    <div class="fld" data-req id="presenca" role="radiogroup" aria-labelledby="pq">
+      <div class="q" id="pq">Confirmação de presença<i>*</i></div>
+      <div class="choices">
+        <label class="opt"><input type="radio" name="p" value="Vou lá estar!"><span class="r"></span>Vou lá estar!</label>
+        <label class="opt"><input type="radio" name="p" value="Não vou conseguir estar presente."><span class="r"></span>Não vou conseguir estar presente.</label>
       </div>
-    </section>
+      <div class="err">Escolhe uma das opções.</div>
+    </div>
+
+    <div class="fld">
+      <label for="alim">Restrições alimentares</label>
+      <textarea id="alim" rows="1" placeholder="A sua resposta"></textarea>
+    </div>
+
+    <div class="send">
+      <button type="button" class="btn wa" id="go">Enviar</button>
+      <button type="reset" class="btn clr" id="clr">Limpar formulário</button>
+    </div>
+    <p class="req">* Pergunta obrigatória</p>
   </form>
 
-  <section class="card ok" id="ok">
+  <section class="ok" id="ok">
     <div id="okmsg"><h2>Obrigado!</h2><p>A tua resposta foi enviada. Vai ser inesquecível!</p></div>
     <div id="fb" style="display:none"><h2>Quase lá!</h2><p>Para concluir, carrega no botão: abre-se o formulário já preenchido e só tens de carregar em <b>Enviar</b>.</p>
     <div class="send"><a class="btn wa" id="link" href="#" target="_blank" rel="noopener">Concluir envio</a></div></div>
   </section>
 
   <p class="foot">Vai ser inesquecível.</p>
-</div>
+</main>
 
 <script>
 var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSd9SCCVz2X6DDgHAZZ7p40QaTAQ5LolNM_h-3pxFqWGTNhIvA/formResponse";
