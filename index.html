@@ -164,6 +164,8 @@ input:focus,textarea:focus{border-bottom-color:var(--blue-d);box-shadow:0 2px 0 
 
   <section class="ok" id="ok">
     <div id="okmsg"><h2>Obrigado!</h2><p>A tua resposta foi enviada.</p></div>
+    <div id="done" style="display:none"><h2>Obrigado!</h2><p>Já confirmaste a tua presença<span id="donewho"></span>.</p>
+      <div class="send"><button type="button" class="btn clr" id="redo">Alterar resposta</button></div></div>
     <div id="fb" style="display:none"><h2>Quase lá!</h2><p>Para concluir, carrega no botão: abre-se o formulário já preenchido e só tens de carregar em <b>Enviar</b>.</p>
     <div class="send"><a class="btn wa" id="link" href="#" target="_blank" rel="noopener">Concluir envio</a></div></div>
   </section>
@@ -202,7 +204,7 @@ document.getElementById("go").onclick = function(){
   body.append(E.nomes, all("nm")); body.append(E.contacto, all("ct"));
   body.append(E.presenca, f.querySelector("input:checked").value); body.append(E.alim, val("alim"));
   fetch(FORM, {method:"POST", mode:"no-cors", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:body.toString()})
-  .then(function(){ f.style.display = "none"; document.getElementById("ok").style.display = "block"; document.getElementById("okmsg").style.display = "block"; window.scrollTo({top:0, behavior:"smooth"}); })
+  .then(function(){ remember(); f.style.display = "none"; document.getElementById("ok").style.display = "block"; document.getElementById("okmsg").style.display = "block"; window.scrollTo({top:0, behavior:"smooth"}); })
   .catch(function(){ busy = false; btn.textContent = "Enviar"; fallback(); });
 };
 f.addEventListener("input", function(e){ var c=e.target.closest("[data-req]"); if(c) c.classList.remove("bad"); });
@@ -221,6 +223,26 @@ document.querySelectorAll(".add").forEach(function(b){ b.addEventListener("click
   row.appendChild(inp); row.appendChild(x); box.appendChild(row); inp.focus();
 });});
 f.addEventListener("reset", function(){ document.querySelectorAll(".multi .row").forEach(function(r){ r.remove(); }); });
+
+/* lembrar quem já respondeu neste telemóvel/browser */
+var KEY="rsvp-tiago-rebeca-2027";
+function remember(){ try{ localStorage.setItem(KEY, JSON.stringify({quando:Date.now(), nomes:all("nm")})); }catch(e){} }
+(function(){
+  var d=null; try{ d=JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){}
+  if(!d) return;
+  f.style.display="none";
+  document.getElementById("ok").style.display="block";
+  document.getElementById("okmsg").style.display="none";
+  document.getElementById("done").style.display="block";
+  if(d.nomes) document.getElementById("donewho").textContent=" ("+d.nomes+")";
+})();
+document.getElementById("redo").addEventListener("click",function(){
+  document.getElementById("ok").style.display="none";
+  document.getElementById("done").style.display="none";
+  f.style.display=""; busy=false; document.getElementById("go").textContent="Enviar";
+  document.getElementById("nomes").focus();
+});
+document.getElementById("link").addEventListener("click",remember);
 </script>
 </body>
 </html>
