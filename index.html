@@ -85,6 +85,19 @@ input:focus,textarea:focus{border-bottom-color:var(--blue-d);box-shadow:0 2px 0 
 .add span{font-size:18px;line-height:1}
 .add:hover{background:#f3f6fb;border-color:var(--blue-d)}
 .add:focus-visible,.rm:focus-visible{outline:2px solid var(--blue-d);outline-offset:3px}
+
+/* computador: foto fixa à esquerda, formulário à direita */
+@media (min-width:900px){
+  .ph{position:fixed;left:0;top:0;bottom:0;width:50vw;height:100vh;height:100dvh}
+  .ph img.bg{object-position:50% 50%}
+  .ph::after{background:linear-gradient(180deg,rgba(31,43,69,.35) 0%,rgba(31,43,69,0) 20%,rgba(31,43,69,0) 55%,rgba(31,43,69,.85) 100%)}
+  .ph .ov{bottom:64px}
+  .ph h1{font-size:clamp(64px,6.4vw,104px)}
+  .ph .logo{width:66px;height:66px;left:24px;top:24px}
+  .sheet{margin:0 0 0 50vw;max-width:none;border-radius:0;box-shadow:none;min-height:100vh;padding:72px clamp(40px,6vw,110px) 64px}
+  .sheet::before{display:none}
+  .sheet>form,.sheet>.ok{max-width:540px;margin:0 auto}
+}
 </style>
 </head>
 <body>
